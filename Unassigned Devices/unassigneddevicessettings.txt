@@ -132,17 +132,17 @@
 :end
 
 :ud_remote_server_test_plug:
-> A távoli szervereken engedélyezni kell az SMB és/vagy NFS szolgáltatást. Ez ellenőrzi, hogy az SMB és/vagy NFS portok nyitva vannak-e. Az Unraid 'showmount -e <szerver>' parancsának is meg kell mutatnia az elérhető NFS-csatolásokat.
-> Ahhoz, hogy az SMB online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az SMB portnak.
-> Ahhoz, hogy az NFS online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az NFS portnak, és a 'showmount -e' parancsnak ki kell listáznia az NFS-megosztásokat.
+> A távoli szervereken engedélyezni kell az SMB- és/vagy NFS-szolgáltatást. Ez ellenőrzi, hogy az SMB- és/vagy NFS-portok nyitva vannak-e. Az Unraid 'showmount -e <szerver>' parancsának is meg kell mutatnia az elérhető NFS-csatolásokat.
+> Ahhoz, hogy az SMB online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az SMB-portnak.
+> Ahhoz, hogy az NFS online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az NFS-portnak, és a 'showmount -e' parancsnak ki kell listáznia az NFS-megosztásokat.
 > Előfordulhat olyan eset, amikor a port nyitva van, de a 'showmount -e' nem mutat NFS-megosztásokat, így az NFS nem fog működni.
 > Ha a showmount nem ad vissza semmilyen NFS-megosztást egy elérhető távoli szerveren (például egy Synology eszköznél), az általában a következők egyikét jelenti:
 > Nincsenek exportált NFS-megosztások:
 > Előfordulhat, hogy a szerveren nincsenek NFS-exportálásra konfigurált könyvtárak. Ellenőrizd az NFS-konfigurációt a Synology eszközön, és győződj meg arról, hogy az NFS-megosztásra szánt mappák kifejezetten exportálva vannak.
 > Hozzáférési korlátozások:
 > Az NFS-megosztások konfigurálhatók IP-alapú hozzáférési korlátozásokkal. A Synology eszközök lehetővé teszik annak megadását, hogy mely IP-címek vagy hálózatok férhetnek hozzá az egyes NFS-megosztásokhoz. Ha az IP-címed nem engedélyezett, az NFS-megosztás nem jelenik meg a showmount kimenetében.
-> Az NFS szolgáltatás nincs engedélyezve:
-> Előfordulhat, hogy az NFS szolgáltatás nincs engedélyezve a Synology-n. Ellenőrizd ezt a Synology DSM beállításaiban a Vezérlőpult > Fájlszolgáltatások > NFS menüpont alatt. Engedélyezd az NFS-t, ha jelenleg ki van kapcsolva.
+> Az NFS-szolgáltatás nincs engedélyezve:
+> Előfordulhat, hogy az NFS-szolgáltatás nincs engedélyezve a Synology-n. Ellenőrizd ezt a Synology DSM beállításaiban a Vezérlőpult > Fájlszolgáltatások > NFS menüpont alatt. Engedélyezd az NFS-t, ha jelenleg ki van kapcsolva.
 > Tűzfal vagy hálózati konfiguráció:
 > A Synology eszköz rendelkezhet olyan tűzfalszabályokkal, amelyek blokkolják a showmount kérést vagy a szükséges RPC-kommunikációt. Győződj meg arról, hogy a tűzfalbeállítások engedélyezik a forgalmat az NFS-hez kapcsolódó portokon (jellemzően 2049 az NFS és 111 az RPC esetében).
 > Synology exportálási opciók:
